@@ -1,6 +1,4 @@
-import { useState, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { useState } from "react";
 import "./App.css";
 
 const foods = [
@@ -54,65 +52,11 @@ const foods = [
   },
 ];
 
-function FloatingBurger() {
-  const burger = useRef();
-
-  useFrame((state) => {
-    if (burger.current) {
-      burger.current.rotation.y = state.clock.elapsedTime * 0.45;
-      burger.current.position.y = Math.sin(state.clock.elapsedTime) * 0.12;
-    }
-  });
-
-  const seeds = [
-    [-0.35, 1.25, 0.35],
-    [0.1, 1.32, 0.55],
-    [0.4, 1.22, 0.25],
-    [-0.15, 1.35, -0.25],
-    [0.35, 1.28, -0.35],
-    [-0.45, 1.18, -0.15],
-  ];
-
+function BrandLogo() {
   return (
-    <group ref={burger}>
-      {/* Top bun */}
-      <mesh position={[0, 0.65, 0]}>
-        <sphereGeometry args={[0.9, 48, 32]} />
-        <meshStandardMaterial color="#e8a52d" roughness={0.7} />
-      </mesh>
-
-      {/* Sesame seeds */}
-      {seeds.map((position, index) => (
-        <mesh key={index} position={position} scale={[1, 0.5, 1]}>
-          <sphereGeometry args={[0.055, 12, 12]} />
-          <meshStandardMaterial color="#fff0bd" />
-        </mesh>
-      ))}
-
-      {/* Cheese */}
-      <mesh position={[0, 0.25, 0]}>
-        <boxGeometry args={[1.85, 0.12, 1.65]} />
-        <meshStandardMaterial color="#ffc928" roughness={0.5} />
-      </mesh>
-
-      {/* Patty */}
-      <mesh position={[0, 0.02, 0]}>
-        <cylinderGeometry args={[0.85, 0.85, 0.3, 48]} />
-        <meshStandardMaterial color="#542719" roughness={0.9} />
-      </mesh>
-
-      {/* Lettuce */}
-      <mesh position={[0, -0.2, 0]}>
-        <cylinderGeometry args={[0.92, 0.88, 0.13, 48]} />
-        <meshStandardMaterial color="#65a33c" roughness={0.7} />
-      </mesh>
-
-      {/* Bottom bun */}
-      <mesh position={[0, -0.48, 0]}>
-        <sphereGeometry args={[0.82, 48, 32]} />
-        <meshStandardMaterial color="#d99528" roughness={0.7} />
-      </mesh>
-    </group>
+    <a href="#home" className="logo">
+      <span>GOLDEN PLATE</span>
+    </a>
   );
 }
 
@@ -130,19 +74,15 @@ function App() {
     event.preventDefault();
 
     const form = event.currentTarget;
-
     const name = form.elements.namedItem("customerName").value.trim();
     const email = form.elements.namedItem("email").value.trim();
     const date = form.elements.namedItem("date").value;
     const guests = form.elements.namedItem("guests").value;
 
     const namePattern = /^[A-Za-z][A-Za-z .'-]{1,49}$/;
-
     const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 
-    // Get today's date using local time
     const today = new Date();
-
     const localToday = [
       today.getFullYear(),
       String(today.getMonth() + 1).padStart(2, "0"),
@@ -180,11 +120,9 @@ function App() {
 
   return (
     <div className="website">
-      {/* Navigation */}
+      {/* NAVIGATION */}
       <nav className="navbar">
-        <a href="#home" className="logo">
-          GOLDEN <span>PLATE.</span>
-        </a>
+        <BrandLogo />
 
         <div className="nav-links">
           <a href="#home">Home</a>
@@ -199,7 +137,7 @@ function App() {
         </a>
       </nav>
 
-      {/* Hero Section */}
+      {/* HOME - RED */}
       <header className="hero" id="home">
         <div className="hero-content">
           <p className="eyebrow">WELCOME TO GOLDEN PLATE</p>
@@ -234,21 +172,17 @@ function App() {
 
           <div className="model-label">OUR SIGNATURE BURGER</div>
 
-          <Canvas camera={{ position: [0, 0, 4.5], fov: 45 }}>
-            <ambientLight intensity={1.5} />
-            <directionalLight position={[3, 4, 5]} intensity={3} />
-            <pointLight position={[-3, -2, 2]} color="#d99b31" intensity={2} />
+          <img
+            src="/images/signature-burger.png"
+            alt="Golden Plate Signature Burger"
+            className="hero-burger-image"
+          />
 
-            <FloatingBurger />
-
-            <OrbitControls enableZoom={false} />
-          </Canvas>
-
-          <div className="model-caption">Drag to explore in 3D</div>
+          <div className="model-caption">OUR SIGNATURE SPECIAL</div>
         </div>
       </header>
 
-      {/* Highlights */}
+      {/* HIGHLIGHTS - ORANGE */}
       <section className="highlights">
         <div>
           <strong>100%</strong>
@@ -266,7 +200,7 @@ function App() {
         </div>
       </section>
 
-      {/* Menu Section */}
+      {/* MENU - BLUE */}
       <section className="menu-section section" id="menu">
         <div className="section-heading">
           <p className="eyebrow">TASTE THE DIFFERENCE</p>
@@ -312,7 +246,7 @@ function App() {
         </div>
       </section>
 
-      {/* About Section */}
+      {/* ABOUT - PURPLE */}
       <section className="about-section section" id="about">
         <div className="about-visual">
           <div className="about-emoji">🍽️</div>
@@ -343,7 +277,7 @@ function App() {
         </div>
       </section>
 
-      {/* Reservation Section */}
+      {/* RESERVATION - YELLOW */}
       <section className="booking-section section" id="booking">
         <div className="section-heading">
           <p className="eyebrow">YOUR TABLE IS WAITING</p>
@@ -451,13 +385,11 @@ function App() {
         </p>
       </section>
 
-      {/* Footer */}
+      {/* CONTACT - TEAL */}
       <footer id="contact">
         <div className="footer-main">
           <div className="footer-brand">
-            <a href="#home" className="logo">
-              GOLDEN <span>PLATE.</span>
-            </a>
+            <BrandLogo />
 
             <p>Good food. Great moments. Always.</p>
             <p>Fresh flavours, made with passion.</p>
